@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0D1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>رحلة السيادة | تطوير الذات والعادات</title>
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AF%D8%A9%22,%22short_name%22:%22%D8%B3%D9%8A%D8%A7%D8%AF%D8%A9%22,%22start_url%22:%22/%22,%22display%22:%22standalone%22,%22background_color%22:%22%230D1117%22,%22theme_color%22:%22%23F5C518%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23F5C518'/%3E%3Ctext%20x='50'%20y='68'%20text-anchor='middle'%20font-size='50'%20fill='%230D1117'%3E%D8%B3%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22any%22}]}">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #0D1117; --ink-light: #161b22; --gold: #F5C518; --gold-dim: #c9a200;
+    --cream: #F0EBE1; --green: #27AE60; --red: #E74C3C; --purple: #8E44AD;
+    --blue-night: #1A2332; --text-muted: #8899aa; --border: #2a3a4a;
+  }
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  /* Auth Screens */
+  .auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 50% 30%, #1a2332 0%, #0d1117 70%);
+  }
+  .auth-card {
+    background: #0d1117cc;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+  .auth-logo { font-family: 'Amiri', serif; font-size: 2rem; color: var(--gold); margin-bottom: 1rem; }
+  .auth-input {
+    width: 100%;
+    padding: 0.9rem;
+    margin: 0.7rem 0;
+    background: var(--ink-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    direction: rtl;
+  }
+  .auth-input:focus { outline: none; border-color: var(--gold); }
+  .auth-btn {
+    width: 100%;
+    padding: 0.9rem;
+    margin-top: 1rem;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .auth-switch { margin-top: 1rem; color: var(--text-muted); font-size: 0.85rem; }
+  .auth-switch span { color: var(--gold); cursor: pointer; }
+  /* Main App */
+  .app-container { display: none; min-height: 100vh; }
+  .navbar {
+    position: sticky;
+    top: 0;
+    background: #0d1117ee;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    z-index: 100;
+  }
+  .nav-logo { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--gold); }
+  .user-info { display: flex; align-items: center; gap: 0.8rem; }
+  .logout-btn, .sync-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .sync-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .logout-btn:hover { border-color: var(--red); color: var(--red); }
+  .nav-chapters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-ch {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .nav-ch:hover, .nav-ch.active { border-color: var(--gold); color: var(--gold); background: #f5c51810; }
+  .progress-bar-wrap { position: sticky; top: 57px; height: 3px; background: var(--border); }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #f5c518); width: 0%; transition: width 0.2s; }
+  .chapter { max-width: 780px; margin: 0 auto; padding: 1.5rem; }
+  .shock-moment {
+    background: linear-gradient(135deg, #1a0505 0%, #200a00 100%);
+    border-right: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .shock-moment p { font-family: 'Amiri', serif; font-size: 1.1rem; }
+  .shock-moment strong { color: var(--red); }
+  .ch-number { font-size: 0.7rem; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 0.5rem; }
+  .ch-title { font-family: 'Amiri', serif; font-size: clamp(1.8rem, 5vw, 2.5rem); color: var(--cream); }
+  .ch-tagline { font-size: 0.9rem; color: var(--gold-dim); margin-bottom: 1.5rem; }
+  .body-text { color: #c8d8e8; margin-bottom: 1.2rem; line-height: 1.8; }
+  .exercise-box {
+    background: var(--blue-night);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .exercise-icon {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .exercise-title { font-weight: 700; color: var(--gold); margin-bottom: 1rem; }
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 8px; overflow: hidden; }
+  .swot-cell { background: var(--blue-night); padding: 1rem; }
+  .swot-cell-label { font-size: 0.7rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .swot-cell-label.s { color: var(--green); }
+  .swot-cell-label.w { color: var(--red); }
+  .swot-cell-label.o { color: #3498DB; }
+  .swot-cell-label.t { color: #E67E22; }
+  textarea, input {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.7rem;
+    direction: rtl;
+    resize: vertical;
+  }
+  .reflect-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; display: block; }
+  .habit-designer { background: #0d1117; border: 1px solid var(--green); border-radius: 12px; padding: 1rem; margin-top: 1rem; }
+  .budget-pill { background: var(--blue-night); border-radius: 12px; padding: 1rem; text-align: center; flex: 1; }
+  .budget-pct { font-size: 2rem; font-weight: 700; color: var(--gold); }
+  .budget-rule { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 1rem 0; }
+  .cal-day {
+    background: var(--blue-night);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cal-day.done { background: #27ae6030; border-color: var(--green); color: var(--green); }
+  .cal-day.milestone { border-color: var(--gold); }
+  .day-num { font-weight: 700; font-size: 0.85rem; }
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    background: var(--blue-night);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    flex: 1;
+  }
+  .stat-number { font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 0.7rem; color: var(--text-muted); }
+  .badges-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  .badge {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--ink);
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .badge.locked { background: var(--blue-night); color: var(--text-muted); border: 1px solid var(--border); }
+  .quote-block { border-right: 3px solid var(--gold); padding: 1rem; background: #f5c51808; margin: 1rem 0; }
+  .quote-text { font-family: 'Amiri', serif; font-size: 1.1rem; }
+  .next-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 1rem;
+  }
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--green);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+    z-index: 1000;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  @media (max-width: 600px) {
+    .swot-grid { grid-template-columns: 1fr; }
+    .nav-chapters { display: none; }
+    .navbar { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AUTH SECTION -->
+<div id="authContainer" class="auth-container">
+  <div class="auth-card">
+    <div class="auth-logo">📖 رحلة السيادة</div>
+    <div class="auth-title" style="margin-bottom:1rem;">تسجيل الدخول</div>
+    <input type="text" id="authUsername" class="auth-input" placeholder="اسم المستخدم">
+    <input type="password" id="authPassword" class="auth-input" placeholder="كلمة المرور">
+    <div id="authError" class="error-msg" style="color:var(--red); font-size:0.75rem;"></div>
+    <button class="auth-btn" id="authActionBtn">دخول</button>
+    <div class="auth-switch">
+      ليس لديك حساب؟ <span id="switchToSignup">إنشاء حساب جديد</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appContainer" class="app-container">
+  <div class="navbar">
+    <div class="nav-logo">✨ رحلة السيادة</div>
+    <div class="user-info">
+      <span class="user-name" id="currentUserName"></span>
+      <button class="sync-btn" id="syncBtn">☁️ مزامنة</button>
+      <button class="logout-btn" id="logoutBtn">🚪 خروج</button>
+    </div>
+    <div class="nav-chapters">
+      <button class="nav-ch active" data-ch="0">المرآة</button>
+      <button class="nav-ch" data-ch="1">العادات</button>
+      <button class="nav-ch" data-ch="2">المال</button>
+      <button class="nav-ch" data-ch="3">الميثاق</button>
+    </div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+
+  <!-- CHAPTER 0 -->
+  <div class="page-section" data-chapter="0">
+    <div class="chapter">
+      <div class="shock-moment"><p>قبل أن تكمل — اسأل نفسك: <strong>ما الشيء الذي كنت ستفعله لو علمت أن لا أحد يراقبك؟</strong></p></div>
+      <div class="ch-number">الفصل الأول</div>
+      <h2 class="ch-title">مرآة الذات</h2>
+      <p class="ch-tagline">أين تقف في رحلتك الآن؟</p>
+      <div class="exercise-box"><div class="exercise-icon">◈</div><div class="exercise-title">مصفوفة قوتك الحقيقية</div>
+        <div class="swot-grid">
+          <div class="swot-cell"><div class="swot-cell-label s">✦ نقاط قوتك</div><textarea class="swot-textarea" data-field="ch0_swot_s" placeholder="ما الذي تتقنه بسهولة؟"></textarea></div>
+          <div class="swot-cell"><div class="swot-cell-label w">● عوائق الأداء</div><textarea class="swot-textarea" data-field="ch0_swot_w" placeholder="ما الذي يؤجلك؟"></textarea></div>
+          <div class="swot-cell"><div class="swot-cell-label o">🚀 فرص صاعدة</div><textarea class="swot-textarea" data-field="ch0_swot_o" placeholder="ما الفرص المتاحة؟"></textarea></div>
+          <div class="swot-cell"><div class="swot-cell-label t">⚠ التزامات تحاصرك</div><textarea class="swot-textarea" data-field="ch0_swot_t" placeholder="ما الضغوط؟"></textarea></div>
+        </div>
+      </div>
+      <div class="exercise-box"><div class="exercise-icon">🔍</div><div class="exercise-title">مختبر القيمة والشغف</div>
+        <span class="reflect-label">مهارة يمكنك تعليمها لصديق:</span>
+        <textarea data-field="ch0_skill" rows="2" placeholder="اكتب هنا..."></textarea>
+        <span class="reflect-label">أداة رقمية ستغير مستواك:</span>
+        <textarea data-field="ch0_tool" rows="2" placeholder="اكتب هنا..."></textarea>
+      </div>
+      <button class="next-btn" data-next="1">← الفصل التالي: العادات</button>
+    </div>
+  </div>
+
+  <!-- CHAPTER 1 -->
+  <div class="page-section" data-chapter="1">
+    <div class="chapter">
+      <div class="shock-moment"><p>أنت تنام وتستيقظ. كل هذا يحدث <strong>بدون تفكير</strong>. لماذا تعتقد أن النجاح يحتاج إرادة يومية؟</p></div>
+      <div class="ch-number">الفصل الثاني</div>
+      <h2 class="ch-title">ميكانيكية العادات</h2>
+      <div class="habit-designer"><div class="exercise-title">⚙ مصمم العادة</div>
+        <div><label>العادة الجديدة:</label><input type="text" data-field="ch1_habit_name" placeholder="مثال: قراءة 10 صفحات"></div>
+        <div class="habit-field" style="margin-top:0.8rem;"><label>الإشارة (بعد أن...):</label><input type="text" data-field="ch1_habit_cue" placeholder="بعد أن أنهي العشاء"></div>
+        <div class="habit-field" style="margin-top:0.8rem;"><label>الحد الأدنى (5 دقائق):</label><input type="text" data-field="ch1_habit_min" placeholder="أفتح الكتاب وأقرأ فقرة"></div>
+        <div class="habit-field" style="margin-top:0.8rem;"><label>المكافأة:</label><input type="text" data-field="ch1_habit_reward" placeholder="شاي + استراحة"></div>
+      </div>
+      <button class="next-btn" data-next="2">← الفصل التالي: المال</button>
+    </div>
+  </div>
+
+  <!-- CHAPTER 2 -->
+  <div class="page-section" data-chapter="2">
+    <div class="chapter">
+      <div class="shock-moment"><p>افتح تطبيق البنك. انظر لآخر ٣٠ معاملة. <strong>ماذا يعكس إنفاقك عن قيمك؟</strong></p></div>
+      <div class="ch-number">الفصل الثالث</div>
+      <h2 class="ch-title">الاتزان المالي الشخصي</h2>
+      <div class="budget-rule"><div class="budget-pill"><div class="budget-pct">50%</div><div>احتياجات</div></div><div class="budget-pill"><div class="budget-pct">30%</div><div>رفاهية</div></div><div class="budget-pill"><div class="budget-pct">20%</div><div>مستقبل</div></div></div>
+      <div class="exercise-box"><div class="exercise-title">💰 ثقوب الميزانية</div>
+        <textarea data-field="ch2_leak1" rows="1" placeholder="الثقب الأول (مثل: اشتراكات غير مستعملة)"></textarea>
+        <textarea data-field="ch2_leak2" rows="1" placeholder="الثقب الثاني" style="margin-top:0.5rem;"></textarea>
+        <textarea data-field="ch2_leak3" rows="1" placeholder="الثقب الثالث" style="margin-top:0.5rem;"></textarea>
+        <span class="reflect-label">المبلغ الذي سأدخره شهرياً:</span>
+        <input type="text" data-field="ch2_savings" style="min-height:auto;" placeholder="مثال: 200 ريال">
+      </div>
+      <button class="next-btn" data-next="3">← الفصل الأخير: الميثاق</button>
+    </div>
+  </div>
+
+  <!-- CHAPTER 3 -->
+  <div class="page-section" data-chapter="3">
+    <div class="chapter">
+      <div class="shock-moment"><p>كل ما قرأته لا يساوي شيئاً إن لم تبدأ <strong>اليوم</strong>.</p></div>
+      <div class="ch-number">الفصل الرابع</div>
+      <h2 class="ch-title">ميثاق الـ٣٠ يوماً</h2>
+      
+      <!-- الإحصائيات -->
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-number" id="statStreak">0</div><div class="stat-label">أيام متتالية 🔥</div></div>
+        <div class="stat-card"><div class="stat-number" id="statTotal">0</div><div class="stat-label">إنجازات 🎯</div></div>
+        <div class="stat-card"><div class="stat-number" id="statPercent">0%</div><div class="stat-label">مكتمل 📊</div></div>
+      </div>
+      
+      <!-- الأوسمة والشارات -->
+      <div class="badges-container" id="badgesContainer"></div>
+      
+      <div class="exercise-box"><div class="exercise-icon">📅</div><div class="exercise-title">تقويم رحلتك</div>
+        <div class="cal-grid" id="calendarGrid"></div>
+        <p class="reflect-label" style="font-size:0.75rem;">⭐ الأيام 7,14,21,30 هي محطات خاصة - اضغط على أي يوم لتسجيل الإنجاز</p>
+      </div>
+      
+      <div class="quote-block"><p class="quote-text">"التغيير يحدث بالانضباط البسيط والمستمر. أنت تستحق حياة أفضل."</p></div>
+      <div style="text-align:center; padding:1rem 0;"><span style="font-size:3rem;">🌟</span><h3 style="color:var(--gold);">أنت لست نفس الشخص الذي بدأ</h3><p>هذه بداية الفصل الحقيقي من حياتك.</p></div>
+      <button class="next-btn" data-next="0">↺ العودة للبداية</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">تم الحفظ ✓</div>
+
+<script>
+// ========== SYSTEM STORAGE ==========
+const STORAGE_KEY = 'siyadah_users';
+let currentUser = null;
+let userData = {};
+
+// الأوسمة المتاحة
+const BADGES = [
+  { id: 'first_week', name: '🏆 الأسبوع الأول', condition: (cal) => cal.slice(1,8).filter(v=>v).length >= 5 },
+  { id: 'two_weeks', name: '⚡ 14 يوماً', condition: (cal) => cal.slice(1,15).filter(v=>v).length >= 12 },
+  { id: 'month_master', name: '👑 سيد الشهر', condition: (cal) => cal.slice(1,31).filter(v=>v).length >= 25 },
+  { id: 'perfect_week', name: '💎 أسبوع مثالي', condition: (cal) => [1,2,3,4,5,6,7].every(d=>cal[d]) },
+  { id: 'streak_7', name: '🔥 سلسلة 7 أيام', condition: (cal) => hasStreak(cal, 7) },
+  { id: 'streak_14', name: '🌟 سلسلة 14 يوماً', condition: (cal) => hasStreak(cal, 14) },
+  { id: 'milestone_7', name: '⭐ محطة 7', condition: (cal) => cal[7] === true },
+  { id: 'milestone_14', name: '⭐ محطة 14', condition: (cal) => cal[14] === true },
+  { id: 'milestone_21', name: '⭐ محطة 21', condition: (cal) => cal[21] === true },
+  { id: 'milestone_30', name: '🎉 محطة 30', condition: (cal) => cal[30] === true }
+];
+
+function hasStreak(cal, length) {
+  let streak = 0;
+  for (let i = 1; i <= 30; i++) {
+    if (cal[i]) { streak++; if (streak >= length) return true; }
+    else streak = 0;
+  }
+  return false;
+}
+
+// حساب السلسلة المتتالية الحالية
+function getCurrentStreak(cal) {
+  let streak = 0;
+  for (let i = 30; i >= 1; i--) {
+    if (cal[i]) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function getTotalCompleted(cal) {
+  return cal.filter(v => v === true).length;
+}
+
+function loadUsers() {
+  const data = localStorage.getItem(STORAGE_KEY);
+  return data ? JSON.parse(data) : {};
+}
+
+function saveUsers(users) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+}
+
+function initUserData(username) {
+  return {
+    username,
+    createdAt: new Date().toISOString(),
+    ch0_swot_s: '', ch0_swot_w: '', ch0_swot_o: '', ch0_swot_t: '',
+    ch0_skill: '', ch0_tool: '',
+    ch1_habit_name: '', ch1_habit_cue: '', ch1_habit_min: '', ch1_habit_reward: '',
+    ch2_leak1: '', ch2_leak2: '', ch2_leak3: '', ch2_savings: '',
+    calendar: Array(31).fill(false)
+  };
+}
+
+function saveUserData() {
+  if (!currentUser) return;
+  const users = loadUsers();
+  if (!users[currentUser]) users[currentUser] = initUserData(currentUser);
+  
+  document.querySelectorAll('[data-field]').forEach(el => {
+    const field = el.getAttribute('data-field');
+    if (field) users[currentUser][field] = el.value;
+  });
+  if (userData.calendar) users[currentUser].calendar = [...userData.calendar];
+  
+  saveUsers(users);
+  updateStatsAndBadges();
+}
+
+function loadUserData() {
+  if (!currentUser) return;
+  const users = loadUsers();
+  const data = users[currentUser] || initUserData(currentUser);
+  userData = data;
+  
+  document.querySelectorAll('[data-field]').forEach(el => {
+    const field = el.getAttribute('data-field');
+    if (field && data[field] !== undefined) el.value = data[field];
+  });
+  
+  if (!userData.calendar) userData.calendar = Array(31).fill(false);
+  renderCalendar(userData.calendar);
+  updateStatsAndBadges();
+  updateProgress();
+}
+
+function updateStatsAndBadges() {
+  const cal = userData.calendar || Array(31).fill(false);
+  const total = getTotalCompleted(cal);
+  const streak = getCurrentStreak(cal);
+  const percent = Math.round((total / 30) * 100);
+  
+  document.getElementById('statStreak').innerText = streak;
+  document.getElementById('statTotal').innerText = total;
+  document.getElementById('statPercent').innerText = percent + '%';
+  
+  // تحديث الأوسمة
+  const badgesContainer = document.getElementById('badgesContainer');
+  if (badgesContainer) {
+    badgesContainer.innerHTML = '';
+    BADGES.forEach(badge => {
+      const earned = badge.condition(cal);
+      const badgeDiv = document.createElement('div');
+      badgeDiv.className = 'badge' + (earned ? '' : ' locked');
+      badgeDiv.innerText = earned ? badge.name : '🔒 ' + badge.name.replace(/[🏆⚡👑💎🔥🌟⭐🎉]/g, '');
+      badgesContainer.appendChild(badgeDiv);
+    });
+  }
+}
+
+// إشعار يومي
+let notificationInterval = null;
+function setupDailyNotification() {
+  if (Notification.permission === 'granted') {
+    if (notificationInterval) clearInterval(notificationInterval);
+    // التحقق كل ساعة
+    notificationInterval = setInterval(() => {
+      const hour = new Date().getHours();
+      const cal = userData.calendar || [];
+      const today = new Date().getDate();
+      if (hour === 20 && today <= 30 && cal[today] !== true) { // 8 مساءً
+        new Notification('📖 رحلة السيادة', {
+          body: 'لم تسجل إنجازك اليوم! افتح التطبيق وسجل تقدمك 🎯',
+          icon: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%23F5C518"/%3E%3Ctext x="50" y="68" text-anchor="middle" font-size="50" fill="%230D1117"%3Eس%3C/text%3E%3C/svg%3E'
+        });
+      }
+    }, 60 * 60 * 1000);
+  }
+}
+
+// المزامنة السحابية (مجانية عبر localStorage + export/import)
+function syncWithCloud() {
+  const data = JSON.stringify({ user: currentUser, data: userData, timestamp: Date.now() });
+  // نسخ للذاكرة المؤقتة
+  navigator.clipboard.writeText(data).then(() => {
+    showToast('📋 تم نسخ بياناتك! يمكنك لصقها على جهاز آخر');
+  }).catch(() => {
+    // بديل: تحميل ملف
+    const blob = new Blob([data], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `siyadah_backup_${currentUser}.json`;
+    a.click();
+    showToast('✅ تم تصدير النسخة الاحتياطية');
+  });
+}
+
+function importFromCloud() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (imported.user === currentUser || confirm('هذه البيانات لمستخدم آخر، هل تريد استيرادها؟')) {
+          Object.assign(userData, imported.data);
+          saveUserData();
+          loadUserData();
+          showToast('✅ تم استيراد البيانات بنجاح!');
+        }
+      } catch(err) { showToast('❌ ملف غير صالح'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// التقويم
+function renderCalendar(calendarState) {
+  const grid = document.getElementById('calendarGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (let i = 1; i <= 30; i++) {
+    const day = document.createElement('div');
+    day.className = `cal-day ${calendarState[i] ? 'done' : ''} ${[7,14,21,30].includes(i) ? 'milestone' : ''}`;
+    day.innerHTML = `<span class="day-num">${i}</span>`;
+    day.onclick = () => {
+      userData.calendar[i] = !userData.calendar[i];
+      renderCalendar(userData.calendar);
+      saveUserData();
+      updateStatsAndBadges();
+      showToast(userData.calendar[i] ? '🎉 يوم ' + i + ' مكتمل!' : 'تم التراجع');
+    };
+    grid.appendChild(day);
+  }
+}
+
+function updateProgress() {
+  const active = document.querySelector('.page-section.active');
+  if (!active) return;
+  const idx = parseInt(active.getAttribute('data-chapter'));
+  const pct = ((idx + 1) / 4) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function goToChapter(idx) {
+  document.querySelectorAll('.page-section').forEach((sec, i) => {
+    sec.classList.toggle('active', i == idx);
+  });
+  document.querySelectorAll('.nav-ch').forEach((btn, i) => {
+    btn.classList.toggle('active', i == idx);
+  });
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  saveUserData();
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.innerText = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ========== AUTH SYSTEM ==========
+function registerUser(username, password) {
+  const users = loadUsers();
+  if (users[username]) return { success: false, error: 'اسم المستخدم موجود' };
+  if (username.length < 3) return { success: false, error: 'الاسم 3 أحرف على الأقل' };
+  if (password.length < 3) return { success: false, error: 'كلمة المرور 3 أحرف' };
+  users[username] = { ...initUserData(username), password };
+  saveUsers(users);
+  return { success: true };
+}
+
+function loginUser(username, password) {
+  const users = loadUsers();
+  if (!users[username]) return { success: false, error: 'المستخدم غير موجود' };
+  if (users[username].password !== password) return { success: false, error: 'كلمة مرور خاطئة' };
+  return { success: true };
+}
+
+function showApp() {
+  document.getElementById('authContainer').style.display = 'none';
+  document.getElementById('appContainer').style.display = 'block';
+  document.getElementById('currentUserName').innerText = currentUser;
+  loadUserData();
+  goToChapter(0);
+  // طلب إذن الإشعارات
+  if (Notification.permission === 'default') Notification.requestPermission();
+  setupDailyNotification();
+}
+
+function logout() {
+  saveUserData();
+  if (notificationInterval) clearInterval(notificationInterval);
+  currentUser = null;
+  document.getElementById('authContainer').style.display = 'flex';
+  document.getElementById('appContainer').style.display = 'none';
+}
+
+// Auth UI
+let isLoginMode = true;
+document.getElementById('authActionBtn').onclick = () => {
+  const username = document.getElementById('authUsername').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const errorDiv = document.getElementById('authError');
+  if (!username || !password) { errorDiv.innerText = 'املأ جميع الحقول'; return; }
+  if (isLoginMode) {
+    const res = loginUser(username, password);
+    if (res.success) { currentUser = username; showApp(); }
+    else errorDiv.innerText = res.error;
+  } else {
+    const res = registerUser(username, password);
+    if (res.success) {
+      errorDiv.innerText = '✅ تم إنشاء الحساب! سجل دخول الآن';
+      document.getElementById('switchToSignup').click();
+      document.getElementById('authPassword').value = '';
+    } else errorDiv.innerText = res.error;
+  }
+};
+document.getElementById('switchToSignup').onclick = () => {
+  isLoginMode = !isLoginMode;
+  document.querySelector('.auth-title').innerText = isLoginMode ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+  document.getElementById('authActionBtn').innerText = isLoginMode ? 'دخول' : 'إنشاء حساب';
+  document.getElementById('switchToSignup').innerText = isLoginMode ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+  document.getElementById('authError').innerText = '';
+};
+document.getElementById('logoutBtn').onclick = logout;
+document.getElementById('syncBtn').onclick = () => {
+  if (confirm('☁️ المزامنة السحابية: اضغط OK لتصدير بياناتك (نسخة احتياطية)، أو Cancel لاستيراد بيانات سابقة')) {
+    syncWithCloud();
+  } else {
+    importFromCloud();
+  }
+};
+document.querySelectorAll('.next-btn, .nav-ch').forEach(btn => {
+  btn.onclick = (e) => {
+    if (btn.classList.contains('nav-ch')) {
+      goToChapter(parseInt(btn.getAttribute('data-ch')));
+    } else if (btn.classList.contains('next-btn')) {
+      goToChapter(parseInt(btn.getAttribute('data-next')));
+    }
+  };
+});
+document.addEventListener('input', () => { if (currentUser) saveUserData(); });
+</script>
+</body>
+</html>
